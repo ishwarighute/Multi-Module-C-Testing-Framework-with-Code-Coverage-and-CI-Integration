@@ -1,0 +1,17 @@
+# Compiled files
+build/
+
+# Coverage files
+coverage/
+*.gcda
+*.gcno
+*.gcov
+
+# Object files
+*.o
+
+# Executable files
+*.exe
+
+# Temporary files
+*.tmp

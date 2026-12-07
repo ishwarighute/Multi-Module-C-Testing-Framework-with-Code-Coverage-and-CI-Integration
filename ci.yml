@@ -1,0 +1,38 @@
+name: C Testing Framework CI
+
+on:
+  push:
+    branches: [ "main" ]
+
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install GCC and Make
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc make
+
+      - name: Install gcovr
+        run: |
+          pip install gcovr
+
+      - name: Build Test Programs
+        run: make build
+
+      - name: Run Tests
+        run: make test
+
+      - name: Generate Coverage Report
+        run: make report
+
+      - name: Check 80 Percent Coverage
+        run: make check-coverage
